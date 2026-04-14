@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>华星融城物业服务合同解读</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F4EF;
+    --bg-card: #FDFBF8;
+    --bg-section: #F0EDE6;
+    --ink: #1C1A17;
+    --ink-mid: #4A4540;
+    --ink-light: #8A847C;
+    --accent: #8B4A2F;
+    --accent-light: #F2E8E3;
+    --accent2: #2B5278;
+    --accent2-light: #E3ECF4;
+    --accent3: #3A6B3A;
+    --accent3-light: #E4F0E4;
+    --amber: #8B6A1A;
+    --amber-light: #F5EDDA;
+    --border: rgba(60,50,40,0.12);
+    --border-strong: rgba(60,50,40,0.22);
+    --serif: 'Noto Serif SC', serif;
+    --sans: 'Noto Sans SC', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--ink);
+    color: #F7F4EF;
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 60px,
+      rgba(255,255,255,0.03) 60px,
+      rgba(255,255,255,0.03) 61px
+    );
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .header-label {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    color: rgba(247,244,239,0.5);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .header h1 {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+  }
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 0.5px solid rgba(247,244,239,0.15);
+  }
+  .meta-item { font-size: 12px; color: rgba(247,244,239,0.6); }
+  .meta-item b { color: rgba(247,244,239,0.9); font-weight: 500; display: block; font-size: 13px; margin-bottom: 2px; }
+
+  /* ── Nav ── */
+  .nav {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    padding: 0.9rem 1.25rem;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--ink-light);
+    white-space: nowrap;
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-btn:hover { color: var(--ink-mid); }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
+  .nav-num {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--bg-section);
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-light);
+    font-weight: 500;
+  }
+  .nav-btn.active .nav-num { background: var(--accent-light); color: var(--accent); }
+
+  /* ── Main ── */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* ── Section ── */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 400;
+    color: var(--border-strong);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .section-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--ink); }
+  .section-sub { font-size: 12px; color: var(--ink-light); margin-top: 3px; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .tag {
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+  }
+  .tag-red { background: var(--accent-light); color: var(--accent); }
+  .tag-blue { background: var(--accent2-light); color: var(--accent2); }
+  .tag-green { background: var(--accent3-light); color: var(--accent3); }
+  .tag-amber { background: var(--amber-light); color: var(--amber); }
+  .tag-gray { background: var(--bg-section); color: var(--ink-mid); }
+
+  .card-title { font-family: var(--serif); font-size: 14px; font-weight: 500; color: var(--ink); }
+
+  /* ── Items ── */
+  .items { list-style: none; }
+  .item {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 13.5px;
+    color: var(--ink-mid);
+    line-height: 1.7;
+  }
+  .item:last-child { border-bottom: none; padding-bottom: 0; }
+  .bullet {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    margin-top: 9px;
+    flex-shrink: 0;
+    background: var(--ink-light);
+  }
+  .bullet-red { background: var(--accent); }
+  .bullet-blue { background: var(--accent2); }
+  .bullet-green { background: var(--accent3); }
+  .bullet-amber { background: var(--amber); }
+
+  em { font-style: normal; font-weight: 500; color: var(--ink); }
+
+  /* ── Highlight boxes ── */
+  .hl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+    margin: 0.75rem 0;
+  }
+  .hl {
+    background: var(--bg-section);
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+  .hl-label { font-size: 11px; color: var(--ink-light); margin-bottom: 3px; }
+  .hl-value { font-family: var(--serif); font-size: 16px; font-weight: 600; color: var(--ink); }
+  .hl-unit { font-size: 11px; font-weight: 400; font-family: var(--sans); color: var(--ink-mid); margin-left: 2px; }
+
+  .note {
+    background: var(--amber-light);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 8px 8px 0;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    color: var(--amber);
+    margin-top: 10px;
+  }
+  .note-red {
+    background: var(--accent-light);
+    border-left-color: var(--accent);
+    color: var(--accent);
+  }
+  .note-blue {
+    background: var(--accent2-light);
+    border-left-color: var(--accent2);
+    color: var(--accent2);
+  }
+
+  /* ── Fee table ── */
+  .fee-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .fee-table th {
+    text-align: left;
+    font-weight: 500;
+    font-size: 11px;
+    color: var(--ink-light);
+    letter-spacing: 0.05em;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-section);
+  }
+  .fee-table td {
+    padding: 9px 10px;
+    border-bottom: 0.5px solid var(--border);
+    color: var(--ink-mid);
+  }
+  .fee-table td:last-child { font-family: var(--serif); font-weight: 500; color: var(--ink); text-align: right; }
+  .fee-table tr:last-child td { border-bottom: none; }
+  .fee-table tr:hover td { background: var(--bg-section); }
+
+  /* ── Timeline ── */
+  .timeline { position: relative; padding-left: 1.5rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 5px; top: 8px; bottom: 8px;
+    width: 1px;
+    background: var(--border-strong);
+  }
+  .tl-item { position: relative; padding: 0 0 1.25rem 1rem; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-dot {
+    position: absolute;
+    left: -1.5rem;
+    top: 6px;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 2px solid var(--accent);
+  }
+  .tl-label { font-size: 11px; color: var(--ink-light); margin-bottom: 3px; }
+  .tl-text { font-size: 13.5px; color: var(--ink-mid); line-height: 1.7; }
+  .tl-text em { font-weight: 500; color: var(--ink); font-style: normal; }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .header { padding: 2rem 1.25rem 2rem; }
+    .main { padding: 1.5rem 1rem 3rem; }
+    .card { padding: 1rem; }
+    .hl-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 11.5px;
+    color: var(--ink-light);
+    border-top: 1px solid var(--border);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-label">合同解读文件</div>
+    <h1>武汉市华星融城<br>物业服务合同</h1>
+    <div class="header-meta">
+      <div class="meta-item"><b>物业名称</b>华星融城</div>
+      <div class="meta-item"><b>物业类型</b>住宅（肆星级）</div>
+      <div class="meta-item"><b>合同期限</b>2022.01.20 — 2025.01.19</div>
+      <div class="meta-item"><b>建筑面积</b>298,700.05 m²</div>
+      <div class="meta-item"><b>坐落位置</b>武汉市东西湖区姑李路88号</div>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="show('s1',this)"><span class="nav-num">1</span>基本服务</button>
+    <button class="nav-btn" onclick="show('s2',this)"><span class="nav-num">2</span>设施设备管理</button>
+    <button class="nav-btn" onclick="show('s3',this)"><span class="nav-num">3</span>收费标准</button>
+    <button class="nav-btn" onclick="show('s4',this)"><span class="nav-num">4</span>权利与义务</button>
+    <button class="nav-btn" onclick="show('s5',this)"><span class="nav-num">5</span>合同期限与终止</button>
+    <button class="nav-btn" onclick="show('s6',this)"><span class="nav-num">6</span>违约责任</button>
+  </div>
+</nav>
+
+<div class="main">
+
+  <!-- ── 1 基本服务 ── -->
+  <div id="s1" class="section active">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div>
+        <div class="section-title">基本服务内容</div>
+        <div class="section-sub">第四条、第五条、第七条、第十二条</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-green">第四条</span>
+        <span class="card-title">五项核心物业服务</span>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="bullet bullet-green"></span><span><em>综合管理服务</em> — 日常行政管理、档案资料保管与更新、业主个人信息保密、区域内公告公示等综合事务管理。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span><em>共用部位与共用设施设备管理服务</em> — 对楼道、门厅、外墙、屋面等共用部位及电梯（39部）、消防、监控、避雷等设施设备进行日常维护保养，保障正常运行。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span><em>公共秩序维护服务</em> — 小区安保巡逻、门禁管理、车辆进出管理、突发治安事件的应急处置与协助。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span><em>保洁服务</em> — 公共区域日常清洁卫生，涵盖楼道、大堂、电梯间、停车场、道路等公共空间。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span><em>绿化养护服务</em> — 对小区 <em>17,038 平方米</em>绿地进行日常浇灌、修剪、施肥及病虫害防治，保持景观效果。</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-blue">第五条</span>
+        <span class="card-title">服务等级标准</span>
+      </div>
+      <div class="hl-grid">
+        <div class="hl" style="grid-column: 1/-1;">
+          <div class="hl-label">执行标准</div>
+          <div class="hl-value" style="font-size:15px;">《武汉市住宅物业服务等级标准》<span style="color:var(--accent);">肆星级（★★★★）</span></div>
+        </div>
+      </div>
+      <ul class="items" style="margin-top:8px;">
+        <li class="item"><span class="bullet bullet-blue"></span><span>非住宅部分（商业用房等）的物业服务标准，以及标准规范以外的具体服务事项，由甲乙双方另行协商约定，不受肆星级标准约束。</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-amber">第七条</span>
+        <span class="card-title">装修管理服务</span>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="bullet bullet-amber"></span><span>业主装修前，乙方须与业主签订书面<em>装饰装修服务协议</em>，告知相关禁止行为与注意事项，并在楼内公示装修的时间、地点等情况。</span></li>
+        <li class="item"><span class="bullet bullet-amber"></span><span>乙方可收取<em>装修保证金 3,000 元</em>。完工后，如未造成共用部位、共用设施设备或承重结构损坏，应在<em>7日内全额退还</em>。</span></li>
+        <li class="item"><span class="bullet bullet-amber"></span><span>装修垃圾清运费可另行收取（合同中金额空白，须双方另行确认），除此之外不得收取其他任何费用。</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-red">第十二条</span>
+        <span class="card-title">特约服务（增值服务）</span>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="bullet bullet-red"></span><span>乙方可对业主专有部分（户内）提供<em>维修养护或其他特约服务</em>，此类服务属增值性质，按物业管理区域内公示的收费标准或双方单独约定收费，<em>不包含在日常物业费内</em>。</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 2 设施设备 ── -->
+  <div id="s2" class="section">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div>
+        <div class="section-title">设施设备管理</div>
+        <div class="section-sub">附件3、附件4、第十八条、第二十二条</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-green">附件3</span>
+        <span class="card-title">共用部位管理范围（9项）</span>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="bullet bullet-green"></span><span><em>房屋承重结构</em> — 梁、柱、剪力墙等承力构件的日常巡查与维护。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span><em>房屋主体结构</em> — 楼板、楼梯踏步等主体结构部件的保养。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span><em>公共门厅</em> — 大堂地面、墙面、门禁系统的日常维护与保洁。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span><em>公共走廊</em> — 各楼层走廊的照明、地面、墙面维护与清洁。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span><em>公共楼梯间</em> — 楼梯踏步、扶手、照明设施的维护保养。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span><em>内天井</em> — 天井区域的清洁、排水及安全防护管理。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span><em>户外墙面</em> — 外立面的日常巡检与局部修缮。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span><em>屋面</em> — 屋顶防水、排水设施的定期检查与维护。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span><em>传达室（门卫）</em> — 出入口管理用房的日常维护使用。</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-blue">附件4</span>
+        <span class="card-title">共用设施设备明细</span>
+      </div>
+      <div class="hl-grid">
+        <div class="hl"><div class="hl-label">绿地面积</div><div class="hl-value">17,038<span class="hl-unit">m²</span></div></div>
+        <div class="hl"><div class="hl-label">电梯数量</div><div class="hl-value">39<span class="hl-unit">部</span></div></div>
+        <div class="hl"><div class="hl-label">信报箱</div><div class="hl-value">2,332<span class="hl-unit">个</span></div></div>
+        <div class="hl"><div class="hl-label">机动车库面积</div><div class="hl-value">57,938<span class="hl-unit">m²</span></div></div>
+        <div class="hl"><div class="hl-label">设施设备用房</div><div class="hl-value">3,070<span class="hl-unit">m²</span></div></div>
+        <div class="hl"><div class="hl-label">物业服务用房</div><div class="hl-value">560<span class="hl-unit">m²</span></div></div>
+      </div>
+      <div class="note note-blue" style="margin-top:10px;">消防设施、公共照明、监控、避雷、共用天线、道路、化粪池等设施数量在合同中未填写，以实际移交清单为准。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-amber">第十八条</span>
+        <span class="card-title">共用设施设备维修资金使用</span>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="bullet bullet-amber"></span><span>本物业管理区域内共用部位、共用设施设备保修期满后的维修、更新、改造费用，在<em>专项维修资金</em>中列支。</span></li>
+        <li class="item"><span class="bullet bullet-amber"></span><span>乙方在物业服务过程中应积极<em>配合甲方开展维修资金申请使用</em>工作，协助推进相关手续。</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-red">第二十二条（七）</span>
+        <span class="card-title">公共收益经营管理机制</span>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="bullet bullet-red"></span><span>全体业主共有的车位、电梯空间、楼道、大堂、天面、架空层、外立面、道路、绿地等，以及物业管理用房，<em>全部统一委托乙方经营</em>。</span></li>
+        <li class="item"><span class="bullet bullet-red"></span><span>乙方扣除必要经营成本后，<em>每年将该年度公共收益的 70% 返还至业委会账户</em>，剩余 30% 作为乙方经营报酬。</span></li>
+        <li class="item"><span class="bullet bullet-red"></span><span>乙方须每半年向全体业主公布收益情况，接受甲方监督，确保收益透明。</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 3 收费标准 ── -->
+  <div id="s3" class="section">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div>
+        <div class="section-title">收费标准</div>
+        <div class="section-sub">第九条至第十七条</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-red">第九条</span>
+        <span class="card-title">物业服务费（包干制）</span>
+      </div>
+      <table class="fee-table">
+        <thead>
+          <tr>
+            <th>物业类型</th>
+            <th>说明</th>
+            <th style="text-align:right;">收费标准</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>一期高层住宅</td><td style="color:var(--ink-light);font-size:12px;">普通高层</td><td>1.9 元/m²·月</td></tr>
+          <tr><td>二、三期高层住宅</td><td style="color:var(--ink-light);font-size:12px;">高层住宅</td><td>2.2 元/m²·月</td></tr>
+          <tr><td>超高层住宅</td><td style="color:var(--ink-light);font-size:12px;">超高层</td><td>2.3 元/m²·月</td></tr>
+          <tr><td>商业物业</td><td style="color:var(--ink-light);font-size:12px;">商铺等</td><td>3.0 元/m²·月</td></tr>
+          <tr><td>多层住宅 / 别墅 / 办公楼</td><td style="color:var(--ink-light);font-size:12px;">合同未填写</td><td style="color:var(--ink-light);font-weight:400;font-family:var(--sans);">待补充</td></tr>
+        </tbody>
+      </table>
+      <div class="note" style="margin-top:10px;">采用<em>包干制</em>：盈余或亏损均由乙方自行承担；乙方不得以亏损为由要求增加费用、降低服务标准或减少服务项目。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-blue">第十条</span>
+        <span class="card-title">缴费规则与业主责任</span>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="bullet bullet-blue"></span><span>业主按<em>季度</em>缴纳物业服务费，每次缴费的具体时间为<em>每月 1 号</em>。</span></li>
+        <li class="item"><span class="bullet bullet-blue"></span><span>业主与物业使用人（如租客）约定由使用人缴费的，<em>业主仍负连带支付责任</em>——即使用人未缴，业主仍须承担。</span></li>
+        <li class="item"><span class="bullet bullet-blue"></span><span>逾期不支付物业服务费的，业委会应督促其限期支付。</span></li>
+        <li class="item"><span class="bullet bullet-blue"></span><span>业主转让物业时，须先结清转让前的全部物业服务费，并与受让人书面约定交费责任后方可完成转让手续。</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-amber">第十四条</span>
+        <span class="card-title">停车收费标准（两类费用区分）</span>
+      </div>
+      <table class="fee-table">
+        <thead>
+          <tr>
+            <th>收费项目</th>
+            <th>标准</th>
+            <th style="text-align:right;">收益归属</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>机动车车位（库）<em>租金</em></td><td>220 元/个·月</td><td>全体业主</td></tr>
+          <tr><td>室内车位停车<em>服务费</em></td><td>80 元/个·月</td><td>乙方所有</td></tr>
+          <tr><td>露天车位停车费</td><td style="color:var(--ink-light);">合同未填写</td><td style="color:var(--ink-light);font-weight:400;font-family:var(--sans);">待确认</td></tr>
+          <tr><td>摩托车 / 电动车 / 自行车</td><td style="color:var(--ink-light);">合同未填写</td><td style="color:var(--ink-light);font-weight:400;font-family:var(--sans);">待确认</td></tr>
+        </tbody>
+      </table>
+      <div class="note note-blue" style="margin-top:10px;">注意区分：<em>租金</em>（220元）收益扣税及管理成本后归全体业主；<em>停车服务费</em>（80元）收益完全归乙方。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-green">第十五、十六条</span>
+        <span class="card-title">公用事业及广告收益规则</span>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="bullet bullet-green"></span><span>水、电、气、供热、通讯、有线电视等费用由<em>最终用户承担</em>；乙方接受委托代收时，<em>不得收取任何手续费</em>等额外费用。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span>公共区域使用的水电费由全体业主按实际消耗分摊。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span>乙方利用共用部位、共用设施进行广告、租赁、商业促销等经营活动，须符合法律规定并征得相关业主及业主大会同意，<em>每半年向全体业主公布收益情况</em>，收益按第十七条规定使用。</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 4 权利义务 ── -->
+  <div id="s4" class="section">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div>
+        <div class="section-title">权利与义务</div>
+        <div class="section-sub">第十九条至第二十二条</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-green">第十九条</span>
+        <span class="card-title">甲方（业委会）权利</span>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="bullet bullet-green"></span><span>对本物业管理区域内的物业服务事项拥有<em>知情权和监督权</em>。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span><em>审定和认可</em>乙方制订的物业服务方案、年度服务计划、年度维修养护计划。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span>监督、检查乙方各项方案和计划的实施，并<em>每年</em>对乙方按本合同约定履行物业服务情况进行<em>考核</em>。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span>监督委托乙方实施的<em>专项维修资金</em>使用情况。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span>监督乙方对物业共用部位、共用设施设备的经营情况，确保公共收益合规分配。</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-blue">第二十条</span>
+        <span class="card-title">甲方（业委会）义务</span>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="bullet bullet-blue"></span><span>在乙方入驻前，<em>无偿提供 560 m² 物业服务用房</em>，并保证符合使用要求。</span></li>
+        <li class="item"><span class="bullet bullet-blue"></span><span>在乙方进场前 <em>10 个工作日内</em>完成物业相关资料移交，包含但不限于：业主减免物业费明细、历史遗留问题清单、费用收缴账目及明细、物业费预缴款项目明细、物资台账、现场员工花名册；并在进场前 <em>5 个工作日</em>完成相关结算工作。</span></li>
+        <li class="item"><span class="bullet bullet-blue"></span><span>负责协调、处理、解决本合同生效前发生的与物业服务活动相关的<em>历史遗留问题</em>，不因此影响乙方正常工作。</span></li>
+        <li class="item"><span class="bullet bullet-blue"></span><span>督促业主按照本合同约定<em>按时足额缴纳物业服务费</em>；对违反合同约定、逾期不缴纳的业主或物业使用人，应督促其缴纳。</span></li>
+        <li class="item"><span class="bullet bullet-blue"></span><span>业主需要装修的，应<em>事先告知乙方</em>并与乙方签订装饰装修服务协议，不得违反相关法律法规的规定和协议约定。</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-amber">第二十一条</span>
+        <span class="card-title">乙方（物业公司）权利</span>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="bullet bullet-amber"></span><span>依据有关法律法规和本合同的约定，<em>开展各项物业服务活动</em>，制定本物业管理区域内相关物业管理制度。</span></li>
+        <li class="item"><span class="bullet bullet-amber"></span><span>通过<em>合法有效的方式</em>向业主或物业使用人收取物业服务费等相关费用，解决拖欠物业费问题。</span></li>
+        <li class="item"><span class="bullet bullet-amber"></span><span>对违反本合同和《管理规约》的行为，可采取<em>告知、劝阻和向有关主管部门报告</em>等方式督促改正。</span></li>
+        <li class="item"><span class="bullet bullet-amber"></span><span>可以选聘专业性服务企业承担专项服务项目，但<em>不得将本物业管理区域内的全部物业管理服务整体转包给第三方</em>。</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-red">第二十二条</span>
+        <span class="card-title">乙方（物业公司）义务 — 关键特殊条款</span>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="bullet bullet-red"></span><span><em>带资改造义务</em>：乙方承诺<em>自带资金 80 万元</em>对小区进行升级改造，须依据本小区招标中标方案提报具体改造计划，经甲方批复后执行，费用由乙方承担。</span></li>
+        <li class="item"><span class="bullet bullet-red"></span><span><em>履约保证金</em>：合同签订后<em>一个月内</em>，乙方须缴纳 <em>20 万元履约保证金</em>至业委会账户；退场后一个月内，甲方退还至乙方付款账户。</span></li>
+        <li class="item"><span class="bullet bullet-red"></span><span><em>公共收益分配</em>：统一经营全体业主共有的各类共用部位及设施设备，每年将公共收益的 <em>70% 返还至业委会账户</em>。</span></li>
+        <li class="item"><span class="bullet bullet-red"></span><span><em>选聘专业服务企业</em>：承担专项服务项目时，须在物业管理区域内公示委托事项及受托企业信息，并对受托企业服务行为承担连带责任，同时约定的服务标准<em>不得低于本合同约定</em>。</span></li>
+        <li class="item"><span class="bullet bullet-red"></span><span><em>档案保密</em>：妥善保管和正确使用物业档案资料，及时记载有关变更信息，并对业主个人资料信息严格保密。</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 5 期限终止 ── -->
+  <div id="s5" class="section">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div>
+        <div class="section-title">合同期限与终止</div>
+        <div class="section-sub">第六条、第二十三条至第二十七条</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-blue">第六条</span>
+        <span class="card-title">合同期限</span>
+      </div>
+      <div class="hl-grid">
+        <div class="hl"><div class="hl-label">合同总年限</div><div class="hl-value">3<span class="hl-unit">年</span></div></div>
+        <div class="hl"><div class="hl-label">起始日期</div><div class="hl-value" style="font-size:14px;">2022.01.20</div></div>
+        <div class="hl"><div class="hl-label">终止日期</div><div class="hl-value" style="font-size:14px;">2025.01.19</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-green">第二十三至二十六条</span>
+        <span class="card-title">终止与续约规则</span>
+      </div>
+      <div class="timeline" style="margin-top:4px;">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-label">协商解除（第二十三条）</div>
+          <div class="tl-text">双方协商一致可随时解除合同，须在<em>30日内</em>完成全部交接手续。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-label">不续约通知（第二十四条）</div>
+          <div class="tl-text">甲方或乙方任意一方决定<em>不再续约</em>，均应在合同期满<em>60日前</em>以书面形式通知对方，以便对方有充足时间安排交接或重新选聘。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-label">续约流程（第二十五条）</div>
+          <div class="tl-text">甲方经业主大会决定<em>继续聘用</em>乙方的，应在合同期满<em>60日前</em>书面通知乙方；乙方收到通知后<em>7日内</em>书面回复；双方同意续签的，须在合同期满<em>30日前</em>签订新的物业服务合同。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-label">业主大会未作出决定（第二十六条）</div>
+          <div class="tl-text">合同期满时，若业主大会尚未作出选聘或续聘决定，乙方可自行选择是否继续服务：<br>
+            • <em>同意继续</em>：合同自动延续，直至业主大会作出选聘或续聘决议为止。<br>
+            • <em>不同意继续</em>：合同期满后即行终止，乙方无需承担违约责任。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-amber">第二十七条</span>
+        <span class="card-title">合同终止后交接事项</span>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="bullet bullet-amber"></span><span><em>费用清算</em>：物业服务费清算、水电费清算、各类对外签订协议的执行情况移交。</span></li>
+        <li class="item"><span class="bullet bullet-amber"></span><span><em>实物交接</em>：物业共用部位查验交接，包括物业服务用房、共用设施设备的实物清点与移交。</span></li>
+        <li class="item"><span class="bullet bullet-amber"></span><span><em>档案资料移交</em>：竣工总平面图、单体建筑及设备竣工图、设施设备技术资料、物业质量保修文件及使用说明文件、业主名册、物业管理必需的其他资料。</span></li>
+        <li class="item"><span class="bullet bullet-amber"></span><span>甲、乙双方应<em>相互配合</em>，做好物业服务的交接和善后工作，不得以任何理由拖延或阻挠正常交接流程。</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 6 违约责任 ── -->
+  <div id="s6" class="section">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div>
+        <div class="section-title">违约责任</div>
+        <div class="section-sub">第二十八条至第三十七条</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-red">第三十五条</span>
+        <span class="card-title">业主逾期缴费违约金</span>
+      </div>
+      <div class="hl-grid">
+        <div class="hl" style="grid-column:1/-1; border-left: 3px solid var(--accent); background: var(--accent-light);">
+          <div class="hl-label" style="color:var(--accent);">违约金标准（经书面催缴后仍未缴纳）</div>
+          <div class="hl-value" style="color:var(--accent); font-size:20px;">每日 3‰<span class="hl-unit" style="color:var(--accent);">（欠费金额 × 千分之三 × 逾期天数）</span></div>
+        </div>
+      </div>
+      <ul class="items" style="margin-top:8px;">
+        <li class="item"><span class="bullet bullet-red"></span><span>业主违反合同约定，实施<em>妨害物业服务行为</em>的，应当承担恢复原状、停止侵害、排除妨碍等民事责任。</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-blue">第三十一条</span>
+        <span class="card-title">乙方服务不达标时甲方的权利</span>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="bullet bullet-blue"></span><span>甲方有权要求乙方<em>限期整改</em>；逾期未整改的，甲方经业主大会表决通过后，有权<em>解除本合同</em>，并有权要求乙方按其减少的服务支出予以赔偿。</span></li>
+        <li class="item"><span class="bullet bullet-blue"></span><span>即使乙方违约，<em>业主不得以此为由拒绝交纳物业服务费</em>——两者是独立法律关系，互不影响。</span></li>
+        <li class="item"><span class="bullet bullet-blue"></span><span>甲方解除合同后，乙方须将预收的物业服务费或物业服务资金<em>退还给相应业主</em>，并在合理时间内与甲方及其新选聘的物业公司完成交接。</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-amber">第三十三条</span>
+        <span class="card-title">乙方擅自提价的后果</span>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="bullet bullet-amber"></span><span>乙方擅自提高物业服务收费标准的，<em>业主和物业使用人有权拒绝支付超出标准的部分</em>。</span></li>
+        <li class="item"><span class="bullet bullet-amber"></span><span>已经收取超标部分的，乙方须<em>双倍返还</em>擅自提高的物业服务费用。</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-green">第三十六至三十七条</span>
+        <span class="card-title">乙方免责的六种情形</span>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="bullet bullet-green"></span><span>由于<em>甲方、业主或物业使用人自身责任</em>导致乙方服务未能达到合同要求的。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span>因维修养护共用部位或设施设备需要，<em>已提前书面告知业主</em>后暂停水、电、共用设施使用造成损失的。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span><em>非乙方责任</em>出现水、电、气、供热、通讯、有线电视等共用设施设备运行障碍造成损失的。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span>物业管理区域内发生<em>治安或刑事案件</em>（如抢劫、破坏、爆炸、火灾、盗窃等），但<em>因乙方故意或违反本合同义务直接导致的除外</em>。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span>因<em>物业本身固有瑕疵</em>所致的业主专有部分损失，但乙方故意或违约直接导致的除外。</span></li>
+        <li class="item"><span class="bullet bullet-green"></span><span>乙方曾<em>书面建议</em>甲方或业主改善共用设施或管理措施，而甲方或业主<em>未采纳</em>所致损害（包括高空抛物、违章装修、未及时维修等）。</span></li>
+      </ul>
+      <div class="note note-blue" style="margin-top:10px;">第三十六条另规定：因<em>不可抗力</em>导致合同部分或全部无法履行的，根据影响程度可部分或全部免除责任。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="tag tag-gray">第三十八条</span>
+        <span class="card-title">争议解决方式</span>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="bullet"></span><span><em>优先协商</em>：双方首先通过友好协商，或向物业所在地房屋主管部门、行业协会、区街道、社区调解组织申请调解解决。</span></li>
+        <li class="item"><span class="bullet"></span><span><em>最终方式</em>：协商或调解不成，合同约定采用第<em>（二）</em>种方式——<em>向乙方所在地有管辖权的人民法院提起诉讼</em>（即广州市天河区法院）。</span></li>
+      </ul>
+      <div class="note" style="margin-top:10px;">注意：合同未选择仲裁方式，因此争议最终须通过诉讼解决，且管辖法院在乙方（广州），可能对甲方（武汉业委会）在诉讼便利性上存在一定不利。</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  武汉市华星融城物业服务合同 · 合同编号 恒鄂汉钥 物合字22[020-1] W0794 · 签订日期 2022年1月20日
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
