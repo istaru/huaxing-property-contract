@@ -804,7 +804,7 @@
   let scrollPositions = {};
 
   function show(id, btn) {
-    // 1. 保存当前板块的滚动位置（如果有活跃板块）
+    // 1. 保存当前板块的滚动位置
     const currentActive = document.querySelector('.section.active');
     if (currentActive) {
       scrollPositions[currentActive.id] = window.scrollY;
@@ -818,22 +818,26 @@
     newSection.classList.add('active');
     btn.classList.add('active');
 
-    // 3. 智能恢复滚动位置
+    // 3. 智能滚动（关键修复）
     setTimeout(() => {
+      const nav = document.querySelector('.nav');
+      const navHeight = nav ? nav.offsetHeight + 10 : 60;   // nav高度 + 一点缓冲
+
       if (scrollPositions[id] !== undefined) {
-        // 之前看过 → 恢复上次滚动的位置
+        // 之前看过 → 恢复上次位置
         window.scrollTo({
           top: scrollPositions[id],
           behavior: 'instant'
         });
       } else {
-        // 第一次进入 → 平滑滚动到【该板块顶部】（自动避开悬浮的 nav）
-        newSection.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
+        // 第一次进入 → 让内容第一行正好在 nav 下方
+        const targetTop = newSection.getBoundingClientRect().top + window.scrollY - navHeight;
+        window.scrollTo({
+          top: targetTop,
+          behavior: 'smooth'
         });
       }
-    }, 20);
+    }, 30);
   }
 </script>
 </body>
