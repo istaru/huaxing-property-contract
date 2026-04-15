@@ -337,7 +337,7 @@
     <h1>武汉市华星融城<br>物业服务合同</h1>
     <div class="header-meta">
       <div class="meta-item"><b>物业名称</b>华星融城</div>
-      <div class="meta-item"><b>物业类型</b>住宅（肆星级）</div>
+      <div class="meta-item"><b>物业类型</b>住宅（四星级）</div>
       <div class="meta-item"><b>合同期限</b>2022.01.20 — 2025.01.19</div>
       <div class="meta-item"><b>建筑面积</b>298,700.05 m²</div>
       <div class="meta-item"><b>坐落位置</b>武汉市东西湖区姑李路88号</div>
@@ -399,7 +399,7 @@
       <div class="hl-grid">
         <div class="hl" style="grid-column: 1/-1;">
           <div class="hl-label">执行标准</div>
-          <div class="hl-value" style="font-size:15px;">《武汉市住宅物业服务等级标准》<span style="color:var(--accent);">肆星级（★★★★）</span></div>
+          <div class="hl-value" style="font-size:15px;">《武汉市住宅物业服务等级标准》<span style="color:var(--accent);">四星级（★★★★）</span></div>
         </div>
       </div>
       <ul class="items" style="margin-top:8px;">
@@ -800,13 +800,41 @@
 </div>
 
 <script>
-function show(id, btn) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  btn.classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+  // 记录每个板块上次离开时的滚动位置
+  let scrollPositions = {};
+
+  function show(id, btn) {
+    // 1. 保存当前板块的滚动位置（如果有活跃板块）
+    const currentActive = document.querySelector('.section.active');
+    if (currentActive) {
+      scrollPositions[currentActive.id] = window.scrollY;
+    }
+
+    // 2. 切换板块
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+    const newSection = document.getElementById(id);
+    newSection.classList.add('active');
+    btn.classList.add('active');
+
+    // 3. 智能恢复滚动位置
+    setTimeout(() => {
+      if (scrollPositions[id] !== undefined) {
+        // 之前看过 → 恢复上次滚动的位置
+        window.scrollTo({
+          top: scrollPositions[id],
+          behavior: 'instant'
+        });
+      } else {
+        // 第一次进入 → 平滑滚动到【该板块顶部】（自动避开悬浮的 nav）
+        newSection.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    }, 20);
+  }
 </script>
 </body>
 </html>
